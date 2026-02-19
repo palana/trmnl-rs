@@ -236,6 +236,11 @@ impl Default for DisplayResponse {
 /// Sent when device first connects. The device stores this configuration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SetupResponse {
+    /// Status code (200 = success)
+    ///
+    /// See https://github.com/usetrmnl/trmnl-firmware/blob/79c0e4c6f02cf97c07204b090ca2be3cd08fc150/lib/trmnl/src/parse_response_api_setup.cpp#L17
+    pub status: u32,
+
     /// API key (can be any string for BYOS)
     pub api_key: String,
 
@@ -257,6 +262,7 @@ impl SetupResponse {
         message: impl Into<String>,
     ) -> Self {
         Self {
+            status: 200,
             api_key: "byos".to_string(),
             friendly_id: friendly_id.into(),
             image_url: image_url.into(),
